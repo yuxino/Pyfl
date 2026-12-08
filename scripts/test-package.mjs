@@ -21,14 +21,14 @@ const npm = (args, options) => execFileSync(process.execPath, [npmCli, ...args],
 const [packed] = JSON.parse(npm(["pack", "--ignore-scripts", "--json", "--pack-destination", temporary], { encoding: "utf8" }));
 const expectedFiles = [
   "CHANGELOG.md", "LICENSE", "README.md", "README_en.md", "README_zh-CN.md", "THIRD_PARTY_NOTICES",
-  "dist/index.mjs", "dist/pyfl.min.js", "docs/modern.md", "package.json",
+  "dist/index.mjs", "dist/pyfl.min.js", "docs/modern.md", "docs/modern_en.md", "package.json",
   "types/index.d.mts", "types/index.d.ts", "types/modern/runtime.d.mts", "types/modern/runtime.d.ts",
   ...modernNames.flatMap(name => [
     `dist/modern/${name}.mjs`, `dist/modern/${name}.cjs`,
     `types/modern/${name}.d.mts`, `types/modern/${name}.d.ts`,
   ]),
 ].sort();
-assert.equal(expectedFiles.length, 38);
+assert.equal(expectedFiles.length, 39);
 assert.deepEqual(packed.files.map(({ path: filename }) => filename).sort(), expectedFiles,
   "The tarball must contain only reviewed runtime files, declarations, docs and notices");
 writeFileSync(path.join(temporary, "package.json"), '{"private":true}');

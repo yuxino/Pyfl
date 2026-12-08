@@ -31,6 +31,7 @@
     "types/modern/runtime.d.ts",
     "types/modern/runtime.d.mts",
     "docs/modern.md",
+    "docs/modern_en.md",
     "README_zh-CN.md",
     "README_en.md"
   ],
