@@ -25,13 +25,28 @@ interface Node {
   initials?: string;
 }
 
+function describePhrase(rule: unknown): string {
+  if (rule == null || typeof rule !== "object") return "the rule is missing";
+  const { word, initials } = rule as PhraseRule;
+  const shown = (value: unknown) => {
+    if (value == null) return String(value);
+    return typeof value === "string"
+      ? JSON.stringify(value.length > 24 ? `${value.slice(0, 24)}…` : value)
+      : typeof value;
+  };
+  return `word is ${shown(word)}, initials is ${shown(initials)}`;
+}
+
 /** Conversion with literal phrase rules. Later exact rules override; longest wins. */
 export function createInitials(ranges: readonly Range[], rules: readonly PhraseRule[] = []) {
   const lookup = createLookup(ranges);
   const root: Node = { children: new Map() };
-  for (const { word, initials } of rules) {
-    if (!word || !/^[A-Z]+$/.test(initials) || Array.from(word).length !== initials.length)
-      throw new TypeError("Each phrase needs one uppercase ASCII initial per code point");
+  for (const rule of rules) {
+    const word = rule?.word;
+    const initials = rule?.initials;
+    if (typeof word !== "string" || typeof initials !== "string" || word.length === 0
+        || !/^[A-Z]+$/.test(initials) || Array.from(word).length !== initials.length)
+      throw new TypeError(`Each phrase needs one uppercase ASCII initial per code point (${describePhrase(rule)})`);
     let node = root;
     for (const char of word) {
       let next = node.children.get(char);
