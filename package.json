@@ -5,7 +5,7 @@
   "main": "./dist/pyfl.min.js",
   "types": "./types/index.d.ts",
   "scripts": {
-    "build": "webpack && tsc --emitDeclarationOnly && node scripts/copy-types.cjs",
+    "build": "node scripts/clean-output.cjs && webpack && tsc --emitDeclarationOnly && node scripts/copy-types.cjs",
     "test": "tsx --test test/*.spec.ts",
     "typecheck": "tsc --noEmit",
     "test:experimental": "tsc -p experimental/initials/tsconfig.json && tsx --test experimental/initials/test/*.spec.ts",
