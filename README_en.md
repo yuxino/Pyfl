@@ -7,7 +7,7 @@
   <p>
     <a href="https://www.npmjs.com/package/pyfl"><img src="https://img.shields.io/npm/v/pyfl?style=flat&amp;logo=npm&amp;logoColor=white" alt="npm version"></a>
     <a href="https://www.npmjs.com/package/pyfl"><img src="https://img.shields.io/npm/dm/pyfl?style=flat&amp;logo=npm&amp;logoColor=white&amp;label=downloads%2Fmonth" alt="npm downloads per month"></a>
-    <a href="types/index.d.ts"><img src="https://img.shields.io/badge/TypeScript-included-3178C6?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript types included"></a>
+    <a href="src/index.ts"><img src="https://img.shields.io/badge/TypeScript-included-3178C6?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript types included"></a>
     <a href="https://github.com/yuxino/pyfl/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/yuxino/pyfl/ci.yml?style=flat&amp;logo=githubactions&amp;logoColor=white&amp;branch=main&amp;event=push&amp;label=CI" alt="CI status on main"></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/yuxino/pyfl?style=flat&amp;logo=opensourceinitiative&amp;logoColor=white" alt="MIT license"></a>
   </p>
