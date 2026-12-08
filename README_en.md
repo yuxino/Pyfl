@@ -50,7 +50,7 @@ matches("重庆", "cq"); // true
 matches("重庆", "zq"); // true
 ```
 
-ESM, CommonJS, and TypeScript are supported. CommonJS uses `require("pyfl").default`; modern entries also expose `.default`. For the 44,435-character inventory, entries without phrase rules, and custom readings, see the [modern entry guide (Chinese)](https://github.com/yuxino/pyfl/blob/main/docs/modern.md).
+ESM, CommonJS, and TypeScript are supported. CommonJS uses `require("pyfl").default`; modern entries also expose `.default`. For the 44,435-character inventory, entries without phrase rules, and custom readings, see the [modern entry guide](https://github.com/yuxino/pyfl/blob/main/docs/modern_en.md).
 
 ## Limits
 
