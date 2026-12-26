@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/yuxino/pyfl/main/docs/brand/product-icon.png" width="96" height="96" alt="Pyfl">
+  <a href="https://github.com/yuxino/Pyfl/blob/main/docs/brand/product-icon.png"><img src="https://cdn.jsdelivr.net/gh/yuxino/Pyfl@main/docs/brand/product-icon.png" width="96" height="96" alt="Pyfl"></a>
   <h1>pyfl</h1>
   <p>Convert Chinese text to pinyin initials for search.</p>
   <p><a href="https://pyfl.yuxino.cn/en.html">Try it online</a> · <a href="https://www.npmjs.com/package/pyfl">npm</a> · <a href="https://github.com/yuxino/pyfl/issues">Report an issue</a></p>
