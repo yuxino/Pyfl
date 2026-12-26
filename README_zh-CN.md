@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/yuxino/pyfl/main/docs/pyfl-logo.png" width="112" alt="pyfl 短发小魔女">
+  <img src="https://raw.githubusercontent.com/yuxino/pyfl/main/docs/brand/product-icon.png" width="96" height="96" alt="Pyfl">
   <h1><a name="pyfl"></a>pyfl</h1>
   <p>汉字转拼音首字母，支持中文搜索。</p>
   <p><a href="https://pyfl.yuxino.cn">在线试一试</a> · <a href="https://www.npmjs.com/package/pyfl">npm</a> · <a href="https://github.com/yuxino/pyfl/issues">反馈问题</a></p>
