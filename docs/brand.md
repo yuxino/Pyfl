@@ -8,7 +8,7 @@
 
 ## 2026-09-08：中文优先与圆形标志
 
-当时 README 默认使用简体中文。现在 [README.md](../README.md) 默认使用英文，页首可切换到[简体中文](../README_zh-CN.md)。旧英文入口 [README_en.md](../README_en.md) 保留章节链接。正式标志为 [pyfl-logo.png](pyfl-logo.png)，README 与官网页首、页脚和 favicon 使用这幅圆形卡通徽章。原始头像、官网首屏与分享图保留。
+当时 README 默认使用简体中文。现在 [README.md](../README.md) 默认使用英文，页首可切换到[简体中文](../README_zh-CN.md)。旧英文入口 [README_en.md](../README_en.md) 保留章节链接。官网 favicon 沿用[圆形徽章](pyfl-logo.png)。README 与官网页首、页脚共用 [192 × 192 透明头像](brand/product-icon.png)。
 
 标志由内置 imagegen 参考原短发头像生成，改为头肩近景，保留紫眼、黑色魔女帽和「拼 / P」字牌；白色圆内外背景，细灰圆框，无渐变或棋盘格。文件为 1254 × 1254 RGB PNG，圆外是不透明白色，不宣称具备 alpha 通道。SHA-256：`5a7b6d714a96c2842a356b17b96293da7febabef157c500d0331521e3598e2fa`。
 
