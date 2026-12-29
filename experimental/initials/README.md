@@ -4,12 +4,12 @@
 
 ## 验证
 
-在仓库根目录，使用 Node.js 22 或 24：
+使用 Node.js 22.15 及以上的 22.x 版本或 Node.js 24，在仓库根目录运行以下命令。
 
 ```sh
-npm ci
-npm run check
-npm exec -- tsx experimental/initials/example.ts
+corepack pnpm install --frozen-lockfile --strict-peer-dependencies
+corepack pnpm run check
+corepack pnpm exec tsx experimental/initials/example.ts
 ```
 
 `check` 同时覆盖旧 API、14 组现代模式测试和真实 npm 安装后的各个入口。50 条词句与 36 条规则有所重叠，是回归语料，不是通用准确率基准。歧义词、姓名和 9 条合成匹配用例见 [fixtures/phrases.json](fixtures/phrases.json)。

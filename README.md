@@ -69,7 +69,7 @@ ESM, CommonJS, and TypeScript are supported. CommonJS uses `require("pyfl").defa
 
 ## Development and license
 
-With Node.js 22 / 24, run `npm ci` and `npm run check` for types, regressions, builds, and installed-package checks.
+With Node.js 22 / 24, run `corepack pnpm install --frozen-lockfile --strict-peer-dependencies` and `corepack pnpm run check` for types, regressions, builds, and installed-package checks.
 
 The original table comes from [pinyinjs](https://github.com/sxei/pinyinjs). Modern tables are generated from a pinned [pinyin-data](https://github.com/mozillazg/pinyin-data/tree/923b108dc5d45dee061324c011b478fb649f8b73) snapshot. See [THIRD_PARTY_NOTICES](https://github.com/yuxino/pyfl/blob/main/THIRD_PARTY_NOTICES) for data provenance and licenses, and [CHANGELOG](https://github.com/yuxino/pyfl/blob/main/CHANGELOG.md) for changes.
 
