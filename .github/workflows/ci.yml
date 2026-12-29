@@ -6,8 +6,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ${{ matrix.os }}
@@ -24,6 +24,23 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
+      # Windows installs took 9–12s in recent runs; Ubuntu needed only 1–4s.
+      - name: Locate pnpm store
+        if: runner.os == 'Windows'
+        id: pnpm-store
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $store = & corepack pnpm store path
+          if ($LASTEXITCODE -ne 0 -or -not $store) { throw "Cannot locate pnpm store" }
+          "path=$store" >> $env:GITHUB_OUTPUT
+      - name: Cache pnpm store
+        if: runner.os == 'Windows' && steps.pnpm-store.outcome == 'success'
+        uses: actions/cache@v6.1.0
+        continue-on-error: true
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-v1-${{ runner.os }}-${{ runner.arch }}-node${{ matrix.node }}-${{ hashFiles('pnpm-lock.yaml', 'package.json') }}
       - run: corepack pnpm install --frozen-lockfile --strict-peer-dependencies
       - run: corepack pnpm run check
       # Dev dependencies are the toolchain this job runs. --omit=dev audits
