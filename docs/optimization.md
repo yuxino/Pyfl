@@ -22,7 +22,7 @@
 
 - Apple M5，macOS arm64，Node.js `v24.13.0`。
 - 基线为 npm 正式包 `pyfl@2.0.0`；其 55,428 B UMD 也与本轮改动前 `55ff2a4` 的构建体积相同。
-- 比较版本固定为 `pinyin-pro@3.29.3`、`pinyin@4.0.0`，安装锁在 `benchmark/package-lock.json`。
+- 比较版本固定为 `pinyin-pro@3.29.3`、`pinyin@4.0.0`，独立锁文件在 `benchmark/pnpm-lock.yaml` 和 `benchmark/package-lock.json`。
 - 热转换每个输入预热；Pyfl 每组 50,000 次，通用引擎每组 2,000 次，取 9 组中位数。消费输出的长度与最后一个 UTF-16 单元，避免仅生成未展开的拼接字符串。
 - 通用引擎使用原生小写首字母 API 后拼接：pinyin-pro 的 `pattern: 'first', toneType: 'none', type: 'array'`；pinyin 的 `style: 'first_letter', segment: false, heteronym: false`。未额外计入转大写适配，也未安装 pinyin 的可选分词依赖。它们与 Pyfl **不是语义等价函数**。
 - 冷加载指全新 Node 进程中 CJS `require` 加首次转换，共 15 次；不含 Node 进程启动，操作系统文件缓存没有清空。这是模块首次加载，不是冷磁盘测试。
@@ -129,7 +129,14 @@ npm ci
 npm run check
 ```
 
-完成对应版本的检查后，从根目录使用基准测试的独立 npm 锁。
+在当前主分支完成根目录构建后，从根目录使用基准项目独立的 pnpm 锁。
+
+```bash
+corepack pnpm --dir benchmark install --frozen-lockfile --strict-peer-dependencies
+corepack pnpm --dir benchmark run bench
+```
+
+也可以沿用原有的 npm 方式。修改基准依赖时，请同步更新 `benchmark/` 下的两份锁文件。
 
 ```bash
 npm ci --prefix benchmark --ignore-scripts
