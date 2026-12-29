@@ -115,9 +115,23 @@ Pyfl 在这组应用构建中的 gzip 减少约 7%。通用引擎的结果包含
 
 ## 复现
 
+本文记录的是 2.0.1 的测量结果。在当前主分支上复测时，使用 Node.js 22.15 及以上的 22.x 版本或 Node.js 24，在仓库根目录运行以下命令。
+
+```bash
+corepack pnpm install --frozen-lockfile --strict-peer-dependencies
+corepack pnpm run check
+```
+
+如果复现仍保留根 `package-lock.json` 的历史版本，前两步改用当时的命令。
+
 ```bash
 npm ci
 npm run check
+```
+
+完成对应版本的检查后，从根目录使用基准测试的独立 npm 锁。
+
+```bash
 npm ci --prefix benchmark --ignore-scripts
 npm --prefix benchmark run bench
 ```

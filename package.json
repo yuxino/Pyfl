@@ -4,13 +4,18 @@
   "description": "获取拼音首字母",
   "main": "./dist/pyfl.min.js",
   "types": "./types/index.d.ts",
+  "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild@0.28.2", "fsevents@2.3.3"]
+  },
   "scripts": {
     "build": "webpack && tsc --emitDeclarationOnly && node scripts/copy-types.cjs",
     "test": "tsx --test test/*.spec.ts",
     "typecheck": "tsc --noEmit",
     "test:experimental": "tsc -p experimental/initials/tsconfig.json && tsx --test experimental/initials/test/*.spec.ts",
     "measure:experimental": "node experimental/initials/measure.mjs",
-    "test:package": "node scripts/test-package.mjs",
+    "test:package": "npm run test:package:npm",
+    "test:package:npm": "node scripts/test-package.mjs",
     "check": "npm run typecheck && npm test && npm run test:experimental && npm run build && npm run test:package",
     "prepack": "npm run build",
     "prepublishOnly": "npm run check"

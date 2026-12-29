@@ -61,7 +61,7 @@ matches("重庆", "zq"); // true
 
 ## 开发与许可
 
-Node.js 22 / 24：`npm ci` 后运行 `npm run check`，完成类型、回归、构建和安装包检查。
+Node.js 22 / 24：`corepack pnpm install --frozen-lockfile --strict-peer-dependencies` 后运行 `corepack pnpm run check`，完成类型、回归、构建和安装包检查。
 
 旧字表来自 [pinyinjs](https://github.com/sxei/pinyinjs)，现代字表由固定版本的 [pinyin-data](https://github.com/mozillazg/pinyin-data/tree/923b108dc5d45dee061324c011b478fb649f8b73) 生成。数据来源与许可见 [THIRD_PARTY_NOTICES](https://github.com/yuxino/pyfl/blob/main/THIRD_PARTY_NOTICES)，版本变化见 [CHANGELOG](https://github.com/yuxino/pyfl/blob/main/CHANGELOG.md)。
 
