@@ -6,14 +6,14 @@
   "types": "./types/index.d.ts",
   "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
   "scripts": {
-    "build": "webpack && tsc --emitDeclarationOnly && node scripts/copy-types.cjs",
+    "build": "tsc --emitDeclarationOnly --noEmitOnError && node scripts/copy-types.cjs && webpack",
     "test": "tsx --test test/*.spec.ts",
     "typecheck": "tsc --noEmit",
     "test:experimental": "tsc -p experimental/initials/tsconfig.json && tsx --test experimental/initials/test/*.spec.ts",
     "measure:experimental": "node experimental/initials/measure.mjs",
     "test:package": "npm run test:package:npm",
     "test:package:npm": "node scripts/test-package.mjs",
-    "check": "npm run typecheck && npm test && npm run test:experimental && npm run build && npm run test:package",
+    "check": "npm test && npm run test:experimental && npm run build && npm run test:package",
     "prepack": "npm run build",
     "prepublishOnly": "npm run check"
   },
